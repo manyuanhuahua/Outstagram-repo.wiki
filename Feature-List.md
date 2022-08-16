@@ -1,4 +1,4 @@
-This is the project plan page for our ins!
+This is the Feature List for our project!
 
 # Ins project feature List
 
