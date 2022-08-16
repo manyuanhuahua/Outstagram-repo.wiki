@@ -3,7 +3,7 @@ This is the Feature List for our project!
 # Ins project feature List
 
 
-## 1. Auth-part------New account creation, log in, log out, and guest/demo login
+## 1. Login, Signup, Demo User
 * Users can sign up, log in, and log out.
 * Users can use a demo log in to try the site.
 * Users must be signed in or logged in if they want to use certain features.
