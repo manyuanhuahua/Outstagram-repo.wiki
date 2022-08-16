@@ -40,7 +40,7 @@ This is the project plan page for our ins!
 
 ## 5. Followers
 * Logged in users can follow/unfollow other users.
-* All users can view suggested followers
+* All users can view a list of suggested followers
 * All users can view total followers/following for any user
 
 
@@ -54,8 +54,8 @@ This is the project plan page for our ins!
 
 
 ## 7. Other user profile 
-* list a profile image to their page
-* list Bio info from their own page
-* See Follower/Following Count
-* See Post Count
-* list all Posts
+* View a profile image from user's page
+* View Bio info from user's page
+* See Follower/Following Count for any user
+* See Post Count for any user
+* View all Posts
