@@ -4,21 +4,21 @@ This is the Feature List for our project!
 
 
 ## 1. Login, Signup, Demo User
-* Users can sign up, log in, and log out.
-* Users can use a demo log in to try the site.
-* Users must be signed in or logged in if they want to use certain features.
-* Logged in users are directed to their main page which displays their followers' posts.
-* Logged out users are directed to the login page displaying the login form.
+* Users may sign up, log in, and log out.
+* Users may use a demo log in to try the site.
+* Users must be signed in or logged in if they want to access app functionality and features.
+* Logged in users are redirected to their home page which displays their followers' posts.
+* Logged out users are redirected to the login page displaying the login form.
 
 
-## 2. Post/Img
+## 2. Posts/Images
 * Logged in users can post images with descriptions.
 * Logged in users can edit their own descriptions and delete their posts.
 * All users can view a sampling of the most recent follower's posts on homepage.
 * Users can view all posts and/or a specific post by any user once they clicked the specific post
-* Each post will have a sum num for comments
-* Like will have a sum num under the post
-* Post date calculator
+* Each post will display total comments for that post
+* Each post will display total likes for that post
+* Each post will display the date it was posted on
 * Bonus: hover user's name on the post will show a preview of profile
 
 
@@ -34,7 +34,7 @@ This is the Feature List for our project!
 ## 4. Likes
 * Logged in users can like posts and comments.
 * Logged in users can remove their own like from posts and comments.
-* All users can see how many users have liked a posts or comment.
+* All users can see total likes on a post.
 * Bonus: Likes for emojis
 
 
