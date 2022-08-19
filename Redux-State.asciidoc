@@ -45,8 +45,21 @@
            created_at: "2022-08-18 10:10:10",
         }   
    },
+
+   likes: {      
+      user_id1: {
+         username:,
+         fullname:,
+         profileImag:,
+      },
+       user_id1: {
+         username:,
+         fullname:,
+         profileImag:,
+      }
+   }
    
-   follower: {
+   followers: {
       1: {
         id: 2,
         username: "user1",
