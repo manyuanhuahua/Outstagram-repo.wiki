@@ -221,48 +221,14 @@ user's information.
     }
     ```
 
-## Get all Songs
+## Get all your posts
 
-Returns all the songs.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/songs
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Songs":[
-        {
-          "id": 1,
-          "userId": 1,
-          "albumId": 1,
-          "title": "Yesterday",
-          "description": "A song about the past.",
-          "url": "audio url",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ]
-    }
-    ```
-
-## Get all Songs created by the Current User
-
-Returns all the songs created by the current user.
+Returns all the posts.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/session/currentUser/songs
+  * URL: /api/posts
   * Body: none
 
 * Successful Response
@@ -273,30 +239,35 @@ Returns all the songs created by the current user.
 
     ```json
     {
-      "Songs": [
-        {
-          "id": 1,
-          "userId": 1,
-          "albumId": 1,
-          "title": "Yesterday",
-          "description": "A song about the past.",
-          "url": "audio url",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
+      "Posts":[
+        1: {
+       id: 1,
+       user_id: 1,
+       image_url: "url1", 
+       description: "first post",
+       total_comments:30,
+       total_likes:20,
+       likes_status: true,
+       user: {
+           profileimg: "url",
+           username: "user1",
+        },
+       created_at: "2022-08-18 10:10:10",
         }
       ]
     }
     ```
 
-## Get details of a Song from an id
 
-Returns the details of a song specified by its id.
 
-* Require Authentication: false
+## Get details of a Post from an id
+
+Returns the details of a post specified by its id.
+
+* Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/songs/:songId
+  * URL: /api/posts/:postId
   * Body: none
 
 * Successful Response
@@ -306,30 +277,23 @@ Returns the details of a song specified by its id.
   * Body:
 
     ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "albumId": 1,
-      "title": "Yesterday",
-      "description": "A song about the past.",
-      "url": "audio url",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-      "previewImage": "image url",
-      "Artist": {
-        "id": 1,
-        "username": "JohnSmith",
-        "previewImage": "image url"
-      },
-      "Album": {
-        "id": 1,
-        "title": "Time",
-        "previewImage": "image url"
-      }
-    }
+     {
+       id: 1,
+       user_id: 1,
+       image_url: "url1", 
+       description: "first post",
+       total_comments:30,
+       total_likes:20,
+       likes_status: true,
+       user: {
+           profileimg: "url",
+           username: "user1",
+        },
+       created_at: "2022-08-18 10:10:10",
+      }            
     ```
 
-* Error response: Couldn't find a Song with the specified id
+* Error response: Couldn't find a Post with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -337,30 +301,27 @@ Returns the details of a song specified by its id.
 
     ```json
     {
-      "message": "Song couldn't be found",
+      "message": "Post couldn't be found",
       "statusCode": 404
     }
     ```
 
-## Create a Song for an Album based on the Album's id
+## Create a Post
 
-Creates and returns a new song.
+Creates and returns a new post.
 
 * Require Authentication: true
-* Require proper authorization: Album must belong to the current user
 * Request
   * Method: POST
-  * URL: /api/albums/:albumId/new
+  * URL: /api/posts/new
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "title": "Yesterday",
-      "description": "A song about the past.",
-      "audioUrl": "audio url",
-      "previewImage": "image url"
+      "description": "A description about the post.",
+      image_url: "url1", 
     }
     ```
 
@@ -372,16 +333,18 @@ Creates and returns a new song.
 
     ```json
     {
-      "id": 1,
-      "userId": 1,
-      "albumId": 1,
-      "title": "Yesterday",
-      "description": "A song about the past.",
-      "audioUrl": "audio url",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36", 
-      "previewImage": "image url"
-    }
+       id: 1,
+       user_id: 1,
+       image_url: "url1", 
+       description: "first post",
+       total_comments:0,
+       total_likes:0,
+       likes_status: false,
+       user: {
+           profileimg: "url",
+           username: "user1",
+        },
+       created_at: "2022-08-18 10:10:10",
     ```
 
 * Error Response: Body validation error
@@ -395,44 +358,30 @@ Creates and returns a new song.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-        "title": "Song title is required",
-        "audioUrl": "Audio is required"
+        "image": "image is required",  
       }
     }
     ```
 
-* Error response: Couldn't find an Album with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
 
-    ```json
-    {
-      "message": "Album couldn't be found",
-      "statusCode": 404
-    }
-    ```
 
-## Edit a Song
+## Edit a Post
 
-Updates and returns an existing song.
+Updates and returns an existing post.
 
 * Require Authentication: true
-* Require proper authorization: Song must belong to the current user
+* Require proper authorization: Post must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/songs/:songId
+  * URL: /api/posts/:postId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "title": "Yesterday",
-      "description": "A song about the past.",
-      "audioUrl": "audio url",
-      "previewImage": "image url"
+      "description": "A description about the post.",
+      
     }
     ```
 
@@ -444,36 +393,25 @@ Updates and returns an existing song.
 
     ```json
     {
-      "id": 1,
-      "userId": 1,
-      "albumId": 1,
-      "title": "Yesterday",
-      "description": "A song about the past.",
-      "url": "audio url",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 20:00:00", 
-      "previewImage": "image url"
-    }
+       id: 1,
+       user_id: 1,
+       image_url: "url1", 
+       description: "first post",
+       total_comments:0,
+       total_likes:0,
+       likes_status: false,
+       user: {
+           profileimg: "url",
+           username: "user1",
+        },
+       created_at: "2022-08-18 10:10:10",
+     }
     ```
 
-* Error Response: Body validation error
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
 
-    ```json
-    {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "title": "Song title is required",
-        "url": "Audio is required"
-      }
-    }
     ```
 
-* Error response: Couldn't find a Song with the specified id
+* Error response: Couldn't find a Post with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -481,20 +419,20 @@ Updates and returns an existing song.
 
     ```json
     {
-      "message": "Song couldn't be found",
+      "message": "Post couldn't be found",
       "statusCode": 404
     }
     ```
 
-## Delete a Song
+## Delete a Post
 
-Deletes an existing song.
+Deletes an existing post.
 
 * Require Authentication: true
-* Require proper authorization: Song must belong to the current user
+* Require proper authorization: Post must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/songs/:songId
+  * URL: /api/posts/:postId
   * Body: none
 
 * Successful Response
@@ -510,7 +448,7 @@ Deletes an existing song.
     }
     ```
 
-* Error response: Couldn't find a Song with the specified id
+* Error response: Couldn't find a Post with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -518,301 +456,19 @@ Deletes an existing song.
 
     ```json
     {
-      "message": "Song couldn't be found",
+      "message": "Post couldn't be found",
       "statusCode": 404
     }
     ```
 
-## Get all Albums
+## Get all Comments for a specifical post
 
-Returns all the Albums.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/albums
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Albums": [
-        {
-          "id": 1,
-          "userId": 1,
-          "title": "Time",
-          "description": "An album about time.",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ]
-    }
-    ```
-
-## Get all Albums created by the Current User
-
-Returns all the Albums created by the current user.
+Returns all the comments from a specified post.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/session/currentUser/albums
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Albums":[
-        {
-          "id": 1,
-          "userId": 1,
-          "title": "Time",
-          "description": "An album about time.",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ]
-    }
-    ```
-
-## Get details of an Album from an id
-
-Returns the details of an album specified by its id.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/albums/:albumId
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "title": "Time",
-      "description": "An album about time.",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-      "previewImage": "image url",
-      "Artist": {
-        "id": 1,
-        "username": "JohnSmith",
-        "previewImage": "image url"
-      },
-      "Songs": [
-        {
-          "id": 1,
-          "userId": 1,
-          "albumId": 1,
-          "title": "Yesterday",
-          "description": "A song about the past.",
-          "url": "audio url",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ]
-    }
-    ```
-
-* Error response: Couldn't find an Album with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Album couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## Create an Album
-
-Creates and returns a new album.
-
-* Require Authentication: true
-* Request
-  * Method: POST
-  * URL: /api/albums/new
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "title": "Time",
-      "description": "An album about time.",
-      "previewImage": "image url"
-    }
-    ```
-
-* Successful Response
-  * Status Code: 201
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "title": "Time",
-      "description": "An album about time.",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-      "previewImage": "image url"
-    }
-    ```
-
-* Error Response: Body validation error
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "title": "Album title is required"
-      }
-    }
-    ```
-
-## Edit an Album
-
-Updates and returns an existing album.
-
-* Require Authentication: true
-* Require proper authorization: Album must belong to the current user
-* Request
-  * Method: PUT
-  * URL: /api/albums/:albumId
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "title": "Time",
-      "description": "An album about time.",
-      "previewImage": "image url"
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "title": "Time",
-      "description": "An album about time.",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 20:00:00",
-      "previewImage": "image url"
-    }
-    ```
-
-* Error Response: Body validation error
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "title": "Album title is required"
-      }
-    }
-    ```
-
-* Error response: Couldn't find an Album with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Album couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## Delete an Album
-
-Deletes an existing album.
-
-* Require Authentication: true
-* Require proper authorization: Album must belong to the current user
-* Request
-  * Method: DELETE
-  * URL: /api/albums/:albumId
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Successfully deleted",
-      "statusCode": 200 
-    }
-    ```
-
-* Error response: Couldn't find an Album with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Album couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## Get all Comments by a Song's id
-
-Returns all the comments that belong to a song specified by id.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/songs/:songId/comments
+  * URL: /api/posts/:postId/comments
   * Body: none
 
 * Successful Response
@@ -825,391 +481,40 @@ Returns all the comments that belong to a song specified by id.
     {
       "Comments": [
         {
-          "id": 1,
-          "userId": 1,
-          "songId": 1,
-          "body": "I love this song!",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36" ,
-          "User": {
-            "id": 1,
-            "username": "JohnSmith"
-          },
+           id: 1,
+           post_user_id: 1,
+           comment_user: {
+             profileimg: "url",
+             username: "user1"
+           },
+           content: "contents",
+           like_status: true,
+           total_likes: 20,
+           created_at: "2022-08-18 10:10:10",
         }
       ]
     }
     ```
 
-* Error response: Couldn't find a Song with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
 
-    ```json
-    {
-      "message": "Song couldn't be found",
-      "statusCode": 404
-    }
-    ```
 
-## Create a Comment for a Song based on the Song's id
 
-Create and return a new comment for a song specified by id.
+
+## Create an Comment
+
+Creates and returns a new comment.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/songs/:songId/comments/new
+  * URL: /api/posts/:postId/comments/new
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "body": "I love this song!"
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "songId": 1,
-      "body": "I love this song!",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36" ,
-    }
-    ```
-
-* Error Response: Body validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "body": "Comment body text is required"
-      }
-    }
-    ```
-
-* Error response: Couldn't find a Song with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Song couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## Edit a Comment
-
-Update and return an existing comment.
-
-* Require Authentication: true
-* Require proper authorization: Comment must belong to the current user
-* Request
-  * Method: PUT
-  * URL: /api/comments/:commentId
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "body": "I love this song!"
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "songId": 1,
-      "body": "I love this song!",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 20:00:00"
-    }
-    ```
-
-* Error Response: Body validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "body": "Comment body text is required",
-      }
-    }
-    ```
-
-* Error response: Couldn't find a Comment with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Comment couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## Delete a Comment
-
-Delete an existing comment.
-
-* Require Authentication: true
-* Require proper authorization: Comment must belong to the current user
-* Request
-  * Method: DELETE
-  * URL: /api/comments/:commentId
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Successfully deleted",
-      "statusCode": 200 
-    }
-    ```
-
-* Error response: Couldn't find a Comment with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Comment couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## Get details of an Artist from an id
-
-Returns the details of an artist specified by their id.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/artists/:userId
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "username": "JohnSmith",
-      "totalSongs": 10,
-      "totalAlbums": 2,
-      "previewImage": "image url"
-    }
-    ```
-
-* Error response: Couldn't find an Artists with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Artist couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## Get all Songs of an Artist from an id
-
-Returns all the songs created by the specified artist.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/artists/:userId/songs
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Songs": [
-        {
-          "id": 1,
-          "userId": 1,
-          "albumId": 1,
-          "title": "Yesterday",
-          "description": "A song about the past.",
-          "url": "audio url",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ]
-    }
-    ```
-
-* Error response: Couldn't find an Artist with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Artist couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## Get all Albums of an Artist from an id
-
-Returns all the albums created by the specified artist.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL:  /api/artists/:userId/albums
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Albums": [
-        {
-          "id": 1,
-          "userId": 1,
-          "title": "Time",
-          "description": "An album about time.",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ]
-    }
-    ```
-
-* Error response: Couldn't find an Artist with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Artist couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## Get all Playlists of an Artist from an id
-
-Returns all the playlists created by the specified artist.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/artists/:userId/playlists
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Playlists": [
-        {
-          "id": 1,
-          "userId": 1,
-          "name": "Current Favorites",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ]
-    }
-    ```
-
-* Error response: Couldn't find an Artist with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Artist couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## Create a Playlist
-
-Creates and returns a new playlist.
-
-* Require Authentication: true
-* Request
-  * Method: POST
-  * URL: /api/playlists/new
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "name": "Current Favorites",
-      "previewImage": "image url"
+     "content" : "comments"
     }
     ```
 
@@ -1221,13 +526,17 @@ Creates and returns a new playlist.
 
     ```json
     {
-      "id": 1,
-      "userId": 1,
-      "name": "Current Favorites",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-      "previewImage": "image url"
-    }
+           id: 1,
+           post_user_id: 1,
+           comment_user: {
+             profileimg: "url",
+             username: "user1"
+           },
+           content: "contents",
+           like_status: true,
+           total_likes: 20,
+           created_at: "2022-08-18 10:10:10",
+        }
     ```
 
 * Error Response: Body validation error
@@ -1241,140 +550,27 @@ Creates and returns a new playlist.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-        "name": "Playlist name is required"
+        "content": "Content is required"
       }
     }
     ```
 
-## Add a Song to a Playlist based on the Playlists's id
+## Edit an Comment
 
-Add a song to a playlist specified by the playlist's id.
-
-* Require Authentication: true
-* Require proper authorization: Playlist must belong to the current user
-* Request
-  * Method: POST
-  * URL: /api/playlists/:playlistId/new
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "songId": 1
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "playlistId": 1,
-      "songId": 1
-    }
-    ```
-
-* Error response: Couldn't find a Playlist with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Playlist couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-* Error response: Couldn't find a Song with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Song couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## Get details of a Playlist from an id
-
-Returns the details of a playlist specified by its id.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /api/playlists/:id
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "name": "Current Favorites",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-      "previewImage": "image url",
-      "Songs": [
-        {
-          "id": 1,
-          "userId": 1,
-          "albumId": 1,
-          "title": "Yesterday",
-          "description": "A song about the past.",
-          "url": "audio url",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ]
-    }
-    ```
-
-* Error response: Couldn't find a Playlist with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Playlist couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## Edit a Playlist
-
-Updates and returns an existing playlist.
+Updates and returns an existing comment.
 
 * Require Authentication: true
-* Require proper authorization: Playlist must belong to the current user
+* Require proper authorization: Comment must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/playlists/:playlistId
+  * URL: /api/posts/:postId/comments/:commentId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "name": "Current Favorites",
-      "previewImage": "image url"
+      "content": "contents"
     }
     ```
 
@@ -1385,14 +581,18 @@ Updates and returns an existing playlist.
   * Body:
 
     ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "name": "Current Favorites",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 20:00:00",
-      "previewImage": "image url"
-    }
+         {
+           id: 1,
+           post_user_id: 1,
+           comment_user: {
+             profileimg: "url",
+             username: "user1"
+           },
+           content: "contents",
+           like_status: true,
+           total_likes: 20,
+           created_at: "2022-08-18 10:10:10",
+        }
     ```
 
 * Error Response: Body validation error
@@ -1406,12 +606,12 @@ Updates and returns an existing playlist.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-        "name": "Playlist name is required"
+        "content": "Content is required"
       }
     }
     ```
 
-* Error response: Couldn't find a Playlist with the specified id
+* Error response: Couldn't find an Comment with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1419,20 +619,20 @@ Updates and returns an existing playlist.
 
     ```json
     {
-      "message": "Playlist couldn't be found",
+      "message": "Comment couldn't be found",
       "statusCode": 404
     }
     ```
 
-## Delete a Playlist
+## Delete an Comment
 
-Deletes an existing playlist.
+Deletes an existing Comment.
 
 * Require Authentication: true
-* Require proper authorization: Playlist must belong to the current user
+* Require proper authorization: Comment must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/playlists/:playlistId
+  * URL: /api/posts/:postId/comments/:commentId
   * Body: none
 
 * Successful Response
@@ -1448,7 +648,7 @@ Deletes an existing playlist.
     }
     ```
 
-* Error response: Couldn't find a Playlist with the specified id
+* Error response: Couldn't find an Comment with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -1456,19 +656,19 @@ Deletes an existing playlist.
 
     ```json
     {
-      "message": "Playlist couldn't be found",
+      "message": "Comment couldn't be found",
       "statusCode": 404
     }
     ```
 
-## Get all Playlists created by the Current User
+## Get all likes of your specified post
 
-Returns all the playlists created by the current user.
+Returns all the likes that belong to a post specified by id.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/session/currentUser/playlists
+  * URL: /api/posts/:postId/likes
   * Body: none
 
 * Successful Response
@@ -1479,32 +679,89 @@ Returns all the playlists created by the current user.
 
     ```json
     {
-      "Playlists":[
-        {
-          "id": 1,
-          "userId": 1,
-          "name": "Current Favorites",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ]
+      "Likes": {
+      user_id1: {
+         username:,
+         fullname:,
+         profileImag:,
+      },
+       user_id1: {
+         username:,
+         fullname:,
+         profileImag:,
+         }
+       }
     }
     ```
 
-## Add Query Filters to Get All Songs
+* Error response: Couldn't find a Post with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-Return songs filtered by query parameters.
+    ```json
+    {
+      "message": "Post couldn't be found",
+      "statusCode": 404
+    }
+    ```
 
-* Require Authentication: false
+## Update the like status for a specified post
+
+update the like status of a specified post. If you already liked the post, it will unlike it. If not, it will like it.
+
+* Require Authentication: true
+* Request
+  * Method: PUT
+  * URL: /api/posts/:postId/likes
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "like_status": true/false
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "postId": 1,
+      "total_likes": 20,
+      "like_status": 1,
+    }
+    ```
+
+
+
+* Error response: Couldn't find a Post with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Post couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## Get all likes of your specified comment
+
+Returns all the likes that belong to a comment specified by id.
+
+* Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/songs
-  * Query Parameters
-    * page: integer, minimum: 1, maximum: 10, default: 1
-    * size: integer, minimum: 0, maximum: 20, default: 20
-    * title: string, optional
-    * createdAt: string, optional
+  * URL: /api/posts/:postId/comments/:commentId/likes
   * Body: none
 
 * Successful Response
@@ -1515,39 +772,142 @@ Return songs filtered by query parameters.
 
     ```json
     {
-      "Songs":[
-        {
-          "id": 1,
-          "userId": 1,
-          "albumId": 1,
-          "title": "Yesterday",
-          "description": "A song about the past.",
-          "url": "audio url",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ],
-      "page": 2,
-      "size": 25
+      "Likes": {
+      user_id1: {
+         username:,
+         fullname:,
+         profileImag:,
+      },
+       user_id1: {
+         username:,
+         fullname:,
+         profileImag:,
+         }
+       }
     }
     ```
 
-* Error Response: Query parameter validation errors
-  * Status Code: 400
+* Error response: Couldn't find a post with the specified id and Couldn't find a comment with the specified id
+  * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "page": "Page must be greater than or equal to 1",
-        "size": "Size must be greater than or equal to 0",
-        "createdAt": "CreatedAt is invalid"
+      "post": "Post couldn't be found",
+      "comment": "Comment couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## Update the like status for a specified comment
+
+update the like status of a specified comment. If you already liked the comment, it will unlike it. If not, it will like it.
+
+* Require Authentication: true
+* Request
+  * Method: PUT
+  * URL: /api/posts/:postId/comments/:commentId/likes
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "like_status": true/false
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "commentId": 1,
+      "total_likes": 20,
+      "like_status": true/false,
+    }
+    ```
+
+
+
+* Error response: Couldn't find a comment with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Comment couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## Get all the users you can follow
+
+Returns a list of all the users excluded yourself.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/followers
+  * Body: none
+
+ Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Followers": {
+          1: {
+             "id": 1,
+             "username": "user1", 
+             "userprofile": "profile",
+          }
       }
     }
     ```
-    
+
+## Update the following status for yourself with another user
+
+update the following status for yourself with another user. If you already followed the other user, it will unfollowed it. If not, it will follow it.
+
+* Require Authentication: true
+* Request
+  * Method: PUT
+  * URL: /api/followers
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "followerId": 1
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "followerId": 2,
+      "followeringId": 3
+      "total_followers": 20,    
+    }
+    ```
+
+
+
