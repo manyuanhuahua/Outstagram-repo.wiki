@@ -10,7 +10,7 @@ Pair 2: Tim, Brian
 comments feature CRUD
 part of likes
 followers feature
-forntend page: homepage after login, comments
+forntend page: homepage after login, comments, follower photo feed page
 
 all together: 
 file structure of frontend and backend
