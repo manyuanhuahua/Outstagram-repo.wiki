@@ -1,3 +1,4 @@
+```
 Pair 1: Zhihong, Ting
 user feature,
 posts feature CRUD
@@ -14,3 +15,4 @@ forntend page: homepage after login, comments
 all together: 
 file structure of frontend and backend
 database
+```
