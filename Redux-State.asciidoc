@@ -18,7 +18,7 @@
        1: {
        id: 1,
        user_id: 1,
-       images: ["url1", "url2", "url3"]
+       image_url: "url1", 
        description: "first post",
        total_comments:30,
        total_likes:20,
