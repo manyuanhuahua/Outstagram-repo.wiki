@@ -240,19 +240,19 @@ Returns all the posts.
     ```json
     {
       "Posts":[
-        1: {
-       id: 1,
-       user_id: 1,
-       image_url: "url1", 
-       description: "first post",
-       total_comments:30,
-       total_likes:20,
-       likes_status: true,
-       user: {
-           profileimg: "url",
-           username: "user1",
+        "1": {
+       "id": 1,
+       "user_id": 1,
+       "image_url": "url1", 
+       "description": "first post",
+       "total_comments":30,
+       "total_likes":20,
+       "likes_status": true,
+       "user": {
+           "profileimg": "url",
+           "username": "user1",
         },
-       created_at: "2022-08-18 10:10:10",
+       "created_at": "2022-08-18 10:10:10",
         }
       ]
     }
@@ -278,18 +278,18 @@ Returns the details of a post specified by its id.
 
     ```json
      {
-       id: 1,
-       user_id: 1,
-       image_url: "url1", 
-       description: "first post",
-       total_comments:30,
-       total_likes:20,
-       likes_status: true,
-       user: {
-           profileimg: "url",
-           username: "user1",
+       "id": 1,
+       "user_id": 1,
+       "image_url": "url1", 
+       "description": "first post",
+       "total_comments":30,
+       "total_likes":20,
+       "likes_status": true,
+       "user": {
+           "profileimg": "url",
+           "username": "user1",
         },
-       created_at: "2022-08-18 10:10:10",
+       "created_at": "2022-08-18 10:10:10",
       }            
     ```
 
