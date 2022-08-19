@@ -1,3 +1,4 @@
 This is our project database design
-![Copy of Untitled Diagram (2)](https://user-images.githubusercontent.com/101086307/185649316-9e6d3914-679f-47f4-916a-1ddbea018fa2.png)
+
+![Copy of Untitled Diagram (3)](https://user-images.githubusercontent.com/101086307/185666203-74fc6272-bda6-46e2-8e0e-15b7a997e2b6.png)
 
