@@ -1,6 +1,6 @@
 ## Redux state for outstagram
 
-{
+```{
   session: {
        id:,
        profileimg:,
@@ -52,4 +52,4 @@
       }
    }
 
-}
+}```
