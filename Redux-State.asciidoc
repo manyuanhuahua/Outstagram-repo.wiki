@@ -3,16 +3,18 @@
 ```
 {
   session: {
-       id:,
-       profileimg:,
-       username:,
-       email:,
-       fullname:,
-       bio:,  
-       total_followers:50,
-       total_followings:20,
-       total_posts:10     
-    },
+            user:{
+                 id:,
+                 profileimg:,
+                 username:,
+                 email:,
+                 fullname:,
+                 bio:,  
+                 total_followers:50,
+                 total_followings:20,
+                 total_posts:10     
+             }
+  } ,
 
    posts: {
        1: {
