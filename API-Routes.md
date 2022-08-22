@@ -249,7 +249,7 @@ Returns all the posts.
        "total_likes":20,
        "likes_status": true,
        "user": {
-           "profileimg": "url",
+           "profile_image": "url",
            "username": "user1",
         },
        "created_at": "2022-08-18 10:10:10",
