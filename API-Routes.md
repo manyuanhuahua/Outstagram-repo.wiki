@@ -228,7 +228,44 @@ Returns all the posts.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/posts
+  * URL: /api/posts/user/session
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Posts":{
+        "1": {
+       "id": 1,
+       "user_id": 1,
+       "image_url": "url1", 
+       "description": "first post",
+       "total_comments":30,
+       "total_likes":20,
+       "likes_status": true,
+       "user": {
+           "profile_image": "url",
+           "username": "user1",
+        },
+       "created_at": "2022-08-18 10:10:10",
+        }
+      }
+    }
+    ```
+
+## Get all posts of a user
+
+Returns all the posts of a user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/posts/user/:id
   * Body: none
 
 * Successful Response
