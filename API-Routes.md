@@ -239,7 +239,7 @@ Returns all the posts.
 
     ```json
     {
-      "Posts":[
+      "Posts":{
         "1": {
        "id": 1,
        "user_id": 1,
@@ -254,7 +254,7 @@ Returns all the posts.
         },
        "created_at": "2022-08-18 10:10:10",
         }
-      ]
+      }
     }
     ```
 
