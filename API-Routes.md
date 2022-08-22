@@ -323,7 +323,7 @@ Returns the details of a post specified by its id.
        "total_likes":20,
        "likes_status": true,
        "user": {
-           "profileimg": "url",
+           "profile_image": "url",
            "username": "user1",
         },
        "created_at": "2022-08-18 10:10:10",
@@ -358,7 +358,7 @@ Creates and returns a new post.
     ```json
     {
       "description": "A description about the post.",
-      image_url: "url1", 
+      "image_url": "url1", 
     }
     ```
 
@@ -370,18 +370,18 @@ Creates and returns a new post.
 
     ```json
     {
-       id: 1,
-       user_id: 1,
-       image_url: "url1", 
-       description: "first post",
-       total_comments:0,
-       total_likes:0,
-       likes_status: false,
-       user: {
-           profileimg: "url",
-           username: "user1",
+       "id": 1,
+       "user_id": 1,
+       "image_url": "url1", 
+       "description": "first post",
+       "total_comments":0,
+       "total_likes":0,
+       "likes_status": false,
+       "user": {
+           "profile_image": "url",
+           "username": "user1",
         },
-       created_at: "2022-08-18 10:10:10",
+       "created_at": "2022-08-18 10:10:10",
     ```
 
 * Error Response: Body validation error
@@ -392,11 +392,8 @@ Creates and returns a new post.
 
     ```json
     {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "image": "image is required",  
-      }
+      
+      "errors": ["image is required"]
     }
     ```
 
@@ -430,18 +427,18 @@ Updates and returns an existing post.
 
     ```json
     {
-       id: 1,
-       user_id: 1,
-       image_url: "url1", 
-       description: "first post",
-       total_comments:0,
-       total_likes:0,
-       likes_status: false,
-       user: {
-           profileimg: "url",
-           username: "user1",
+       "id": 1,
+       "user_id": 1,
+       "image_url": "url1", 
+       "description": "first post",
+       "total_comments":0,
+       "total_likes":0,
+       "likes_status": false,
+       "user": {
+           "profile_image": "url",
+           "username": "user1",
         },
-       created_at: "2022-08-18 10:10:10",
+       "created_at": "2022-08-18 10:10:10",
      }
     ```
 
@@ -456,8 +453,8 @@ Updates and returns an existing post.
 
     ```json
     {
-      "message": "Post couldn't be found",
-      "statusCode": 404
+      "errors": ["Post couldn't be found"],
+      
     }
     ```
 
@@ -493,8 +490,7 @@ Deletes an existing post.
 
     ```json
     {
-      "message": "Post couldn't be found",
-      "statusCode": 404
+      "errors": ["Post couldn't be found"],
     }
     ```
 
@@ -518,16 +514,16 @@ Returns all the comments from a specified post.
     {
       "Comments": [
         {
-           id: 1,
-           post_user_id: 1,
-           comment_user: {
-             profileimg: "url",
-             username: "user1"
+           "id": 1,
+           "post_user_id": 1,
+           "comment_user": {
+             "profile_image": "url",
+             "username": "user1"
            },
-           content: "contents",
-           like_status: true,
-           total_likes: 20,
-           created_at: "2022-08-18 10:10:10",
+           "content": "contents",
+           "like_status": true,
+           "total_likes": 20,
+           "created_at": "2022-08-18 10:10:10",
         }
       ]
     }
@@ -563,16 +559,16 @@ Creates and returns a new comment.
 
     ```json
     {
-           id: 1,
-           post_user_id: 1,
-           comment_user: {
-             profileimg: "url",
-             username: "user1"
+           "id": 1,
+           "post_user_id": 1,
+           "comment_user": {
+             "profile_image": "url",
+             "username": "user1"
            },
-           content: "contents",
-           like_status: true,
-           total_likes: 20,
-           created_at: "2022-08-18 10:10:10",
+           "content": "contents",
+           "like_status": true,
+           "total_likes": 20,
+           "created_at": "2022-08-18 10:10:10",
         }
     ```
 
@@ -619,16 +615,16 @@ Updates and returns an existing comment.
 
     ```json
          {
-           id: 1,
-           post_user_id: 1,
-           comment_user: {
-             profileimg: "url",
-             username: "user1"
+           "id": 1,
+           "post_user_id": 1,
+           "comment_user": {
+             "profile_image": "url",
+             "username": "user1"
            },
-           content: "contents",
-           like_status: true,
-           total_likes: 20,
-           created_at: "2022-08-18 10:10:10",
+           "content": "contents",
+           "like_status": true,
+           "total_likes": 20,
+           "created_at": "2022-08-18 10:10:10",
         }
     ```
 
