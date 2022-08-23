@@ -37,32 +37,6 @@ correct role(s) or permission(s).
     }
     ```
 
-## Get the Current User
-
-Returns the information about the current user that is logged in.
-
-* Require Authentication: true
-* Request
-  * Method: GET
-  * URL: /api/session/currentUser
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
-      "email": "john.smith@gmail.com",
-      "username": "JohnSmith"
-    }
-    ```
-
 ## Log In a User
 
 Logs in a current user with valid credentials and returns the current user's
@@ -78,7 +52,7 @@ information.
 
     ```json
     {
-      "credential": "john.smith@gmail.com",
+      "email": "demo@aa.io",
       "password": "password"
     }
     ```
@@ -91,12 +65,15 @@ information.
 
     ```json
     {
-      "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
-      "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
-      "token": ""
+       "id": 1,
+       "bio": "Demo User's bio",
+       "email": "demo@aa.io",
+       "fullname": "Demo User",
+       "profile_image": "image url",
+       "total_followers": 3,
+       "total_followings": 0,
+       "total_posts": 3,
+       "username": "Demo"
     }
     ```
 
@@ -145,11 +122,10 @@ user's information.
 
     ```json
     {
-      "firstName": "John",
-      "lastName": "Smith",
+      "fullname": "John Smith",
       "username": "JohnSmith",
       "email": "john.smith@gmail.com",
-      "password": "secret password"
+      "password": "password"
     }
     ```
 
@@ -161,12 +137,15 @@ user's information.
 
     ```json
     {
-      "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
-      "username": "JohnSmith",
-      "email": "john.smith@gmail.com",
-      "token": ""
+       "id": 1,
+       "bio": "John Smith's bio",
+       "email": "john.smith@gmail.com",
+       "fullname": "John Smith",
+       "profile_image": "image url",
+       "total_followers": 3,
+       "total_followings": 0,
+       "total_posts": 3,
+       "username": "JohnSmith"
     }
     ```
 
@@ -215,8 +194,8 @@ user's information.
       "errors": {
         "email": "Invalid email",
         "username": "Username is required",
-        "firstName": "First Name is required",
-        "lastName": "Last Name is required"
+        "fullname": "fullname is required",
+        "password": "password is required"
       }
     }
     ```
@@ -242,17 +221,17 @@ Returns all the posts.
       "Posts":{
         "1": {
        "id": 1,
-       "user_id": 1,
-       "image_url": "url1", 
+       "userId": 1,
+       "imageUrl": "url1", 
        "description": "first post",
-       "total_comments":30,
-       "total_likes":20,
-       "likes_status": true,
+       "totalComments":30,
+       "totalLikes":20,
+       "likesStatus": true,
        "user": {
-           "profile_image": "url",
+           "profileImage": "url",
            "username": "user1",
         },
-       "created_at": "2022-08-18 10:10:10",
+       "createdAt": "2022-08-18 10:10:10",
         }
       }
     }
@@ -279,17 +258,17 @@ Returns all the posts of a user.
       "Posts":{
         "1": {
        "id": 1,
-       "user_id": 1,
-       "image_url": "url1", 
+       "userId": 1,
+       "imageUrl": "url1", 
        "description": "first post",
-       "total_comments":30,
-       "total_likes":20,
-       "likes_status": true,
+       "totalComments":30,
+       "totalLikes":20,
+       "likesStatus": true,
        "user": {
-           "profile_image": "url",
+           "profileImage": "url",
            "username": "user1",
         },
-       "created_at": "2022-08-18 10:10:10",
+       "createdAt": "2022-08-18 10:10:10",
         }
       }
     }
@@ -316,17 +295,17 @@ Returns the details of a post specified by its id.
     ```json
      {
        "id": 1,
-       "user_id": 1,
-       "image_url": "url1", 
+       "userId": 1,
+       "imageUrl": "url1", 
        "description": "first post",
-       "total_comments":30,
-       "total_likes":20,
-       "likes_status": true,
+       "totalComments":30,
+       "totalLikes":20,
+       "likesStatus": true,
        "user": {
-           "profile_image": "url",
+           "profilImage": "url",
            "username": "user1",
         },
-       "created_at": "2022-08-18 10:10:10",
+       "createdAt": "2022-08-18 10:10:10",
       }            
     ```
 
@@ -338,7 +317,7 @@ Returns the details of a post specified by its id.
 
     ```json
     {
-      "message": "Post couldn't be found",
+      "message": "Post cannot be found",
       "statusCode": 404
     }
     ```
@@ -358,7 +337,7 @@ Creates and returns a new post.
     ```json
     {
       "description": "A description about the post.",
-      "image_url": "url1", 
+      "imageUrl": "url1", 
     }
     ```
 
@@ -371,17 +350,17 @@ Creates and returns a new post.
     ```json
     {
        "id": 1,
-       "user_id": 1,
-       "image_url": "url1", 
+       "userId": 1,
+       "imageUrl": "url1", 
        "description": "first post",
-       "total_comments":0,
-       "total_likes":0,
-       "likes_status": false,
+       "totalComments":0,
+       "totalLikes":0,
+       "likesStatus": false,
        "user": {
-           "profile_image": "url",
+           "profileImage": "url",
            "username": "user1",
         },
-       "created_at": "2022-08-18 10:10:10",
+       "createdAt": "2022-08-18 10:10:10",
     ```
 
 * Error Response: Body validation error
@@ -415,7 +394,7 @@ Updates and returns an existing post.
     ```json
     {
       "description": "A description about the post.",
-      
+      "image_url":"original image url for this post"
     }
     ```
 
@@ -428,17 +407,17 @@ Updates and returns an existing post.
     ```json
     {
        "id": 1,
-       "user_id": 1,
-       "image_url": "url1", 
+       "userId": 1,
+       "imageUrl": "url1", 
        "description": "first post",
-       "total_comments":0,
-       "total_likes":0,
-       "likes_status": false,
+       "totalComments":0,
+       "totalLikes":0,
+       "likesStatus": false,
        "user": {
-           "profile_image": "url",
+           "profileImage": "url",
            "username": "user1",
         },
-       "created_at": "2022-08-18 10:10:10",
+       "createdAt": "2022-08-18 10:10:10",
      }
     ```
 
@@ -453,7 +432,7 @@ Updates and returns an existing post.
 
     ```json
     {
-      "errors": ["Post couldn't be found"],
+      "errors": ["Post cannot be found"],
       
     }
     ```
@@ -490,11 +469,11 @@ Deletes an existing post.
 
     ```json
     {
-      "errors": ["Post couldn't be found"],
+      "errors": ["Post cannot be found"],
     }
     ```
 
-## Get all Comments for a specifical post
+## Get all Comments for a specified post
 
 Returns all the comments from a specified post.
 
@@ -529,10 +508,6 @@ Returns all the comments from a specified post.
       ]
     }
     ```
-
-
-
-
 
 ## Create an Comment
 
@@ -714,15 +689,15 @@ Returns all the likes that belong to a post specified by id.
     ```json
     {
       "Likes": {
-      user_id1: {
-         username:,
-         fullname:,
-         profileImag:,
+      1: {
+         "username": "demo",
+         "fullname": "demo user",
+         "profileImage":"image url",
       },
-       user_id1: {
-         username:,
-         fullname:,
-         profileImag:,
+       2: {
+         "username": user2",
+         "fullname": "user 2",
+         "profileImage":"image url",
          }
        }
     }
@@ -755,7 +730,7 @@ update the like status of a specified post. If you already liked the post, it wi
 
     ```json
     {
-      "like_status": true/false
+      "likeStatus": true/false
     }
     ```
 
@@ -768,8 +743,8 @@ update the like status of a specified post. If you already liked the post, it wi
     ```json
     {
       "postId": 1,
-      "total_likes": 20,
-      "like_status": 1,
+      "totalLikes": 20,
+      "likeStatus": 1,
     }
     ```
 
@@ -807,17 +782,12 @@ Returns all the likes that belong to a comment specified by id.
     ```json
     {
       "Likes": {
-      user_id1: {
-         username:,
-         fullname:,
-         profileImag:,
-      },
-       user_id1: {
-         username:,
-         fullname:,
-         profileImag:,
-         }
-       }
+      1: {
+         "username":"demo",
+         "fullname":"demo user",
+         "profileImag":"image url",
+        }
+      }
     }
     ```
 
@@ -861,9 +831,10 @@ update the like status of a specified comment. If you already liked the comment,
 
     ```json
     {
+      "postId":1
       "commentId": 1,
-      "total_likes": 20,
-      "like_status": true/false,
+      "totalLikes": 20,
+      "likeStatus": true/false,
     }
     ```
 
