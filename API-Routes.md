@@ -561,15 +561,15 @@ Creates and returns a new comment.
     ```json
     {
            "id": 1,
-           "post_user_id": 1,
-           "comment_user": {
-             "profile_image": "url",
+           "userId": 1,
+           "user": {
+             "profileImage": "url",
              "username": "user1"
            },
            "content": "contents",
-           "like_status": true,
-           "total_likes": 20,
-           "created_at": "2022-08-18 10:10:10",
+           "likeStatus": true,
+           "totalLikes": 20,
+           "createdAt": "2022-08-18 10:10:10",
         }
     ```
 
@@ -617,15 +617,15 @@ Updates and returns an existing comment.
     ```json
          {
            "id": 1,
-           "post_user_id": 1,
-           "comment_user": {
-             "profile_image": "url",
+           "userId": 1,
+           "user": {
+             "profileImage": "url",
              "username": "user1"
            },
            "content": "contents",
-           "like_status": true,
-           "total_likes": 20,
-           "created_at": "2022-08-18 10:10:10",
+           "likeStatus": true,
+           "totalLikes": 20,
+           "createdAt": "2022-08-18 10:10:10",
         }
     ```
 
