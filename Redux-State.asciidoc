@@ -73,12 +73,4 @@
       }
    }
    
-   followers: {
-      1: {
-        id: 2,
-        username: "user1",
-        userprofile: "profile",       
-      }
-   }
-
 }
