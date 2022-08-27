@@ -1,1 +1,1 @@
-Welcome to the Ins-clone-repo wiki!
+Welcome to the Outstagram's wiki!
