@@ -60,17 +60,5 @@
         }   
    },
 
-   likes: {      
-      user_id1: {
-         username:,
-         fullname:,
-         profileImag:,
-      },
-       user_id1: {
-         username:,
-         fullname:,
-         profileImag:,
-      }
-   }
    
 }
