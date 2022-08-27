@@ -13,7 +13,19 @@
                  total_followers:50,
                  total_followings:20,
                  total_posts:10     
-             }
+             },
+            users:{
+                  bio:"Demo User's bio",
+                  email:"demo@aa.io",
+                  follow_status:0,
+                  fullname:"Demo User",
+                  id:1,
+                  profile_image:"image url",
+                  total_followers:3,
+                  total_followings:1,
+                  total_posts:2,
+                  username:"Demo"
+    }
   } ,
 
    posts: {
