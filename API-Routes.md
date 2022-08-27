@@ -689,13 +689,13 @@ Returns all the likes that belong to a post specified by id.
     ```json
     {
       "Likes": {
-      1: {
+      "1": {
          "username": "demo",
          "fullname": "demo user",
          "profileImage":"image url",
       },
-       2: {
-         "username": user2",
+       "2": {
+         "username": "user2",
          "fullname": "user 2",
          "profileImage":"image url",
          }
@@ -782,7 +782,7 @@ Returns all the likes that belong to a comment specified by id.
     ```json
     {
       "Likes": {
-      1: {
+      "1": {
          "username":"demo",
          "fullname":"demo user",
          "profileImag":"image url",
@@ -872,7 +872,7 @@ Returns a list of all the users excluded yourself.
     ```json
     {
       "Followers": {
-          1: {
+          "1": {
              "id": 1,
              "username": "user1", 
              "userprofile": "profile",
