@@ -730,7 +730,7 @@ update the like status of a specified post. If you already liked the post, it wi
 
     ```json
     {
-      "likeStatus": true/false
+      "likeStatus": "1/0"
     }
     ```
 
@@ -819,7 +819,7 @@ update the like status of a specified comment. If you already liked the comment,
 
     ```json
     {
-      "like_status": true/false
+      "like_status": "1/0"
     }
     ```
 
@@ -834,7 +834,7 @@ update the like status of a specified comment. If you already liked the comment,
       "postId":1
       "commentId": 1,
       "totalLikes": 20,
-      "likeStatus": true/false,
+      "likeStatus": "1/0",
     }
     ```
 
@@ -853,33 +853,6 @@ update the like status of a specified comment. If you already liked the comment,
     }
     ```
 
-## Get all the users you can follow
-
-Returns a list of all the users excluded yourself.
-
-* Require Authentication: true
-* Request
-  * Method: GET
-  * URL: /api/followers
-  * Body: none
-
- Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Followers": {
-          "1": {
-             "id": 1,
-             "username": "user1", 
-             "userprofile": "profile",
-          }
-      }
-    }
-    ```
 
 ## Update the following status for yourself with another user
 
@@ -888,14 +861,14 @@ update the following status for yourself with another user. If you already follo
 * Require Authentication: true
 * Request
   * Method: PUT
-  * URL: /api/followers
+  * URL: /api/follows/following/:userId
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "followerId": 1
+
     }
     ```
 
@@ -907,11 +880,11 @@ update the following status for yourself with another user. If you already follo
 
     ```json
     {
-      "id": 1,
-      "followerId": 2,
-      "followeringId": 3
-      "total_followers": 20,    
+    "follow_status": 1,
+    "totalFollows": 3,
+    "userId": 5
     }
+
     ```
 
 
